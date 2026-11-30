@@ -4,7 +4,7 @@ An early prototype that builds a set of SPARQL `CONSTRUCT` queries
 implementing some RDFS inference rules for a given set of ontologies. So far
 only `rdfs:subClassOf` and `rdfs:subPropertyOf` are supported.
 
-The pipeline is written as **async-jq flows**, run by
+The pipeline is written as **Flow-LD flows**, run by
 [flow-ld-shell](https://github.com/miguel76/flow-ld-shell): JSON
 descriptions of dataflow pipelines, whose building blocks run shell
 commands, read and write files, evaluate jq filters and run other flows. See
@@ -37,7 +37,7 @@ writes the rules to `output/rewrite-rules.json`. To run the pipeline
 directly, printing the rules on stdout:
 
 ```bash
-jqpm exec async-jq flow/main.json    # or: jq_modules/.bin/async-jq -L jq_modules flow/main.json
+jqpm exec flow-ld flow/main.json    # or: jq_modules/.bin/flow-ld -L jq_modules flow/main.json
 ```
 
 The output is a JSON array of `CONSTRUCT` queries.
@@ -45,7 +45,7 @@ The output is a JSON array of `CONSTRUCT` queries.
 ## How it works
 
 - `flow/main.json` binds two named inputs, computed by small jq filters with
-  the async-jq library (so that they hold absolute paths):
+  the Flow-LD library (so that they hold absolute paths):
   - `ontologies`: the ontology files in `ontologies/`;
   - `query_ontologies`: a flow running `flow/query-ontologies.json`, which
     the rules use without depending on where it is.
