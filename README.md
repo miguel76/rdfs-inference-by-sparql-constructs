@@ -5,10 +5,10 @@ implementing some RDFS inference rules for a given set of ontologies. So far
 only `rdfs:subClassOf` and `rdfs:subPropertyOf` are supported.
 
 The pipeline is written as **async-jq flows**, run by
-[async-jq-shell](https://github.com/miguel76/async-jq-shell): JSON
+[flow-ld-shell](https://github.com/miguel76/flow-ld-shell): JSON
 descriptions of dataflow pipelines, whose building blocks run shell
 commands, read and write files, evaluate jq filters and run other flows. See
-its [specification](https://github.com/miguel76/async-jq-shell/blob/main/SPEC.md)
+its [specification](https://github.com/miguel76/flow-ld-shell/blob/main/SPEC.md)
 for the flow format.
 
 ## Requirements
@@ -20,7 +20,7 @@ for the flow format.
 
 ## Running
 
-Install the dependencies (async-jq-shell, as pinned in
+Install the dependencies (flow-ld-shell, as pinned in
 `jqpackage-lock.json`) into `jq_modules/`:
 
 ```bash
