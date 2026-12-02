@@ -3,11 +3,11 @@
   "assign": {
     "ontologies": {
       "type": "Jq",
-      "filter_code": "import \"flow-ld\" as fl; [\"ccso.owl\", \"data.owl\", \"top-level.owl\"] | map(\"../ontologies/\\(.)\" | fl::resolve_file)"
+      "filter_code": "import \"flow-ld/flow-ld-jq\" as fl; [\"ccso.owl\", \"data.owl\", \"top-level.owl\"] | map(\"../ontologies/\\(.)\" | fl::resolve_file)"
     },
     "query_ontologies": {
       "type": "Jq",
-      "filter_code": "import \"flow-ld\" as fl; fl::exec_ref(\"query-ontologies.json\")"
+      "filter_code": "import \"flow-ld/flow-ld-jq\" as fl; fl::exec_ref(\"query-ontologies.json\")"
     }
   },
   "subflow": {
