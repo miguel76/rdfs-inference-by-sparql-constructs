@@ -5,10 +5,10 @@ implementing some RDFS inference rules for a given set of ontologies. So far
 only `rdfs:subClassOf` and `rdfs:subPropertyOf` are supported.
 
 The pipeline is written as **Flow-LD flows**, run by
-[flow-ld/shell](https://github.com/flow-ld/shell): JSON
+[flow-ld-shell](https://github.com/flow-ld/flow-ld-shell): JSON
 descriptions of dataflow pipelines, whose building blocks run shell
 commands, read and write files, evaluate jq filters and run other flows. See
-its [specification](https://github.com/flow-ld/spec/blob/main/SPEC.md)
+its [specification](https://github.com/flow-ld/flow-ld-spec/blob/main/SPEC.md)
 for the flow format.
 
 ## Requirements
@@ -20,7 +20,8 @@ for the flow format.
 
 ## Running
 
-Install the dependencies (flow-ld/shell, as pinned in
+Install the dependencies (the engine `flow-ld-shell` and the library
+[`flow-ld-jq`](https://github.com/flow-ld/flow-ld-jq), as pinned in
 `jqpackage-lock.json`) into `jq_modules/`:
 
 ```bash
@@ -45,7 +46,7 @@ The output is a JSON array of `CONSTRUCT` queries.
 ## How it works
 
 - `flow/main.json` binds two named inputs, computed by small jq filters with
-  the Flow-LD library (so that they hold absolute paths):
+  the `flow-ld-jq` library (so that they hold absolute paths):
   - `ontologies`: the ontology files in `ontologies/`;
   - `query_ontologies`: a flow running `flow/query-ontologies.json`, which
     the rules use without depending on where it is.

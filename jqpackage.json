@@ -4,6 +4,7 @@
   "description": "SPARQL CONSTRUCT queries implementing RDFS inference rules (subClassOf, subPropertyOf) for a set of ontologies",
   "main": "flow/main.json",
   "dependencies": {
-    "flow-ld/shell": "^0.3.0"
+    "flow-ld/flow-ld-shell": "^0.4.0",
+    "flow-ld/flow-ld-jq": "^0.4.0"
   }
 }
